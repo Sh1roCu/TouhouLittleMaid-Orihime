@@ -13,6 +13,9 @@ public class CancelSaddleMaidEvent {
         ItemStack itemStack = player.getItemInHand(hand);
         if (player.getFirstPassenger() instanceof EntityMaid && itemStack.is(Items.SADDLE)) {
             player.ejectPassengers();
+            if (player.level().isClientSide()) {
+                return InteractionResult.SUCCESS;
+            }
             return InteractionResult.FAIL;
         }
         return InteractionResult.PASS;
