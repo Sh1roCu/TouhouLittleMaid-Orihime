@@ -5,9 +5,6 @@ import com.github.tartaricacid.simplebedrockmodel.client.bedrock.model.BedrockCu
 import com.github.tartaricacid.simplebedrockmodel.client.bedrock.model.BedrockCubePerFace;
 import com.github.tartaricacid.simplebedrockmodel.client.bedrock.model.BedrockPart;
 import com.github.tartaricacid.simplebedrockmodel.client.bedrock.pojo.*;
-import com.github.tartaricacid.simplebedrockmodel.client.compat.sodium.SodiumBedrockCubeBox;
-import com.github.tartaricacid.simplebedrockmodel.client.compat.sodium.SodiumBedrockCubePerFace;
-import com.github.tartaricacid.simplebedrockmodel.client.compat.sodium.SodiumCompat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.fabricmc.api.EnvType;
@@ -59,7 +56,6 @@ public abstract class AbstractBedrockModel extends Model implements BedrockModel
             loadNewModel(pojo);
         }
     }
-
 
     public AbstractBedrockModel(BedrockModelPOJO pojo) {
         this(pojo, BedrockVersion.getVersion(pojo));
@@ -265,17 +261,17 @@ public abstract class AbstractBedrockModel extends Model implements BedrockModel
 
     protected BedrockCube createCubeBox(float texOffX, float texOffY, float x, float y, float z, float width, float height, float depth,
                                         float delta, boolean mirror, float texWidth, float texHeight) {
-        if (SodiumCompat.isSodiumInstalled()) {
-            return new SodiumBedrockCubeBox(texOffX, texOffY, x, y, z, width, height, depth, delta, mirror, texWidth, texHeight);
-        }
+//        if (SodiumCompat.isSodiumInstalled()) {
+//            return new SodiumBedrockCubeBox(texOffX, texOffY, x, y, z, width, height, depth, delta, mirror, texWidth, texHeight);
+//        }
         return new BedrockCubeBox(texOffX, texOffY, x, y, z, width, height, depth, delta, mirror, texWidth, texHeight);
     }
 
     protected BedrockCube createCubePerFace(float x, float y, float z, float width, float height, float depth, float delta,
                                             float texWidth, float texHeight, FaceUVsItem faces) {
-        if (SodiumCompat.isSodiumInstalled()) {
-            return new SodiumBedrockCubePerFace(x, y, z, width, height, depth, delta, texWidth, texHeight, faces);
-        }
+//        if (SodiumCompat.isSodiumInstalled()) {
+//            return new SodiumBedrockCubePerFace(x, y, z, width, height, depth, delta, texWidth, texHeight, faces);
+//        }
         return new BedrockCubePerFace(x, y, z, width, height, depth, delta, texWidth, texHeight, faces);
     }
 
