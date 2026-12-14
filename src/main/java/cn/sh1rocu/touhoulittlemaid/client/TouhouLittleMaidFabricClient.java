@@ -2,6 +2,7 @@ package cn.sh1rocu.touhoulittlemaid.client;
 
 import cn.sh1rocu.touhoulittlemaid.api.event.*;
 import cn.sh1rocu.touhoulittlemaid.api.extension.IItemRenderer;
+import com.github.tartaricacid.simplebedrockmodel.client.manager.BedrockEntityModelRegister;
 import com.github.tartaricacid.simplebedrockmodel.client.manager.BedrockEntityModelRegisterEvent;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaidClient;
@@ -52,6 +53,7 @@ public class TouhouLittleMaidFabricClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), InitBlocks.SCARECROW, InitBlocks.MAID_BEACON);
         // BlockRenderLayerMap.INSTANCE.putItems(RenderType.cutout(), InitItems.MAID_BEACON);
 
+        RegisterClientReloadListenersEvent.CALLBACK.register(BedrockEntityModelRegister::onRegisterClientReloadListenersEvent);
         BedrockEntityModelRegisterEvent.CALLBACK.register(BedrockModelLoader::onRegisterBedrockModelRenderers);
 
         ItemTooltipCallback.EVENT.addPhaseOrdering(Event.DEFAULT_PHASE, LOW);

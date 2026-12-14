@@ -200,34 +200,34 @@ dependencies {
     // modImplementation(include("libs:simplebedrockmodel:1.3.0-fabric-1.20.1"))
 
     // 其他mod所需
-    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.3"
-    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.2.3"
+    modLocalRuntime "dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.3"
+    modLocalRuntime "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.2.3"
 
     // 拔刀剑
-    modImplementation "libs:SlashBlade-Refabricated-1.20.1:0.0.6"
-    modImplementation "io.github.fabricators_of_create.Porting-Lib:obj_loader:2.3.8+1.20.1" // 加载obj模型
-    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-item:5.2.3"
+    modCompileOnly(modLocalRuntime("libs:SlashBlade-Refabricated-1.20.1:0.0.6"))
+    modLocalRuntime "io.github.fabricators_of_create.Porting-Lib:obj_loader:2.3.8+1.20.1" // 加载obj模型
+    modCompileOnly(modLocalRuntime("dev.onyxstudios.cardinal-components-api:cardinal-components-item:5.2.3"))
 
     // JEI
-    modImplementation "maven.modrinth:jei:${jei_version}"
+    modCompileOnly(modLocalRuntime("maven.modrinth:jei:${jei_version}"))
     // REI
     modCompileOnly "maven.modrinth:architectury-api:${architectury_api_version}"
     modCompileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
-    modImplementation("me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}") {
+    modCompileOnly(modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}")) {
         exclude group: 'net.fabricmc.fabric-api'
     }
     // EMI
     modCompileOnly "maven.modrinth:emi:${emi_version}"
 
-    modImplementation "maven.modrinth:jade:${jade_version}"
-    modImplementation "maven.modrinth:ironchest:${iron_chests_version}"
-    modImplementation "maven.modrinth:carry-on:${carry_on_version}"
-    modImplementation "maven.modrinth:patchouli:${patchouli_version}"
+    modCompileOnly(modLocalRuntime("maven.modrinth:jade:${jade_version}"))
+    modCompileOnly(modLocalRuntime("maven.modrinth:ironchest:${iron_chests_version}"))
+    modCompileOnly(modLocalRuntime("maven.modrinth:carry-on:${carry_on_version}"))
+    modCompileOnly(modLocalRuntime("maven.modrinth:patchouli:${patchouli_version}"))
 
     // IPN
-    modImplementation "net.fabricmc:fabric-language-kotlin:1.13.4+kotlin.2.2.0"
-    modImplementation "maven.modrinth:libipn:fabric-1.20-4.0.2"
-    modImplementation "maven.modrinth:inventory-profiles-next:fabric-1.20.1-1.10.15"
+    modLocalRuntime "net.fabricmc:fabric-language-kotlin:1.13.4+kotlin.2.2.0"
+    modLocalRuntime "maven.modrinth:libipn:fabric-1.20-4.0.2"
+    modCompileOnly(modLocalRuntime("maven.modrinth:inventory-profiles-next:fabric-1.20.1-1.10.15"))
 
     modCompileOnly "maven.modrinth:sodium:mc1.20.1-0.5.13-fabric"
     modCompileOnly "maven.modrinth:iris:1.7.6+1.20.1-fabric"
@@ -236,25 +236,25 @@ dependencies {
     modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:8.0.2"
 
     // ModMenu
-    modImplementation("com.terraformersmc:modmenu:7.2.2")
+    modCompileOnly(modLocalRuntime("com.terraformersmc:modmenu:7.2.2"))
 
     // Simple Hats
-    modImplementation("maven.modrinth:simple-hats:SDPZOmWZ")
-    modImplementation("maven.modrinth:accessories-tc-layer:3.8.1+beta.14")
-    modRuntimeOnly("maven.modrinth:potion-ring-reforged:SXRMS0Le")
+    modCompileOnly(modLocalRuntime("maven.modrinth:simple-hats:SDPZOmWZ"))
+    modCompileOnly(modLocalRuntime("maven.modrinth:accessories-tc-layer:3.8.1+beta.14"))
+    modLocalRuntime("maven.modrinth:potion-ring-reforged:SXRMS0Le")
 
     // Accessories
-    modImplementation("io.wispforest:accessories-fabric:${project.accessories_version}")
+    modCompileOnly(modLocalRuntime("io.wispforest:accessories-fabric:${project.accessories_version}"))
 
     // KubeJS
-    modImplementation("dev.latvian.mods:kubejs-fabric:2001.6.5-build.16")
-    modImplementation("dev.latvian.mods:rhino-fabric:2001.2.3-build.10")
+    modCompileOnly(modLocalRuntime("dev.latvian.mods:kubejs-fabric:2001.6.5-build.16"))
+    modCompileOnly(modLocalRuntime("dev.latvian.mods:rhino-fabric:2001.2.3-build.10"))
 
     // Immersive Melodies
-    modImplementation "net.conczin:immersive_melodies:0.6.0+1.20.1+fabric"
+    modCompileOnly(modLocalRuntime("net.conczin:immersive_melodies:0.6.0+1.20.1+fabric"))
 
     // Ponder
-    modImplementation("net.createmod.ponder:Ponder-Fabric-${minecraft_version}:1.0.83")
+    modCompileOnly(modLocalRuntime("net.createmod.ponder:Ponder-Fabric-${minecraft_version}:1.0.83"))
 
     // 精妙背包
     // 你没看错，真是unoffical（，精妙核心又写的对的，神必
@@ -262,63 +262,63 @@ dependencies {
     modCompileOnly("maven.modrinth:sophisticated-core-(unofficial-fabric-port):T8bJQfWs")
 
     // 森罗物语：烹饪
-    modImplementation "maven.modrinth:kaleidoscope-cookery-refabricated:1.2.0-fabric+mc1.20.1"
+    modCompileOnly(modLocalRuntime("maven.modrinth:kaleidoscope-cookery-refabricated:1.2.0-fabric+mc1.20.1"))
 
     // Improved Mobs
-    modImplementation "maven.modrinth:improved-mobs:1.20.1-1.13.6-fabric"
-    modImplementation "maven.modrinth:tenshilib:1.20.1-1.7.6-fabric"
+    modCompileOnly(modLocalRuntime("maven.modrinth:improved-mobs:1.20.1-1.13.6-fabric"))
+    modLocalRuntime "maven.modrinth:tenshilib:1.20.1-1.7.6-fabric"
 
     // TACZ
-    modImplementation "libs:tacz-refabricated:1.0.0-forge1.2.0+mc1.20.1"
-    modImplementation "libs:simplebedrockmodel-fabric:2.6.1.2+mc1.20.1"
-    implementation("com.maydaymemory:mae:1.1.4") {
+    modCompileOnly(modLocalRuntime("libs:tacz-refabricated:1.0.0-forge1.2.0+mc1.20.1"))
+    modCompileOnly(modLocalRuntime("libs:simplebedrockmodel-fabric:2.6.1.2+mc1.20.1"))
+    localRuntime("com.maydaymemory:mae:1.1.4") {
         exclude group: 'com.google.code.findbugs', module: 'jsr305'
         exclude group: 'it.unimi.dsi', module: 'fastutil'
         exclude group: 'org.joml', module: 'joml'
     }
-    modImplementation "maven.modrinth:modernkeybinding:OFIAZVy7"
-    implementation(minecraftLibraries('org.apache.commons:commons-math3:3.6.1'))
-    implementation('com.github.FiguraMC.luaj:luaj-core:3.0.8-figura') {
+    modLocalRuntime "maven.modrinth:modernkeybinding:OFIAZVy7"
+    localRuntime(minecraftLibraries('org.apache.commons:commons-math3:3.6.1'))
+    localRuntime('com.github.FiguraMC.luaj:luaj-core:3.0.8-figura') {
         exclude group: 'org.apache.commons', module: 'commons-lang3'
     }
-    implementation('com.github.FiguraMC.luaj:luaj-jse:3.0.8-figura') {
+    localRuntime('com.github.FiguraMC.luaj:luaj-jse:3.0.8-figura') {
         exclude group: 'org.apache.commons', module: 'commons-lang3'
     }
-    implementation('org.apache.bcel:bcel:6.6.1') {
+    localRuntime('org.apache.bcel:bcel:6.6.1') {
         exclude group: 'org.apache.commons', module: 'commons-lang3'
     }
 
     // 纯为了一个IPlant判定
-    modImplementation(include("io.github.fabricators_of_create.Porting-Lib:common:2.3.8+1.20.1"))
-    modImplementation(include("io.github.fabricators_of_create.Porting-Lib:base:2.3.8+1.20.1"))
+    modCompileOnly(modLocalRuntime(include("io.github.fabricators_of_create.Porting-Lib:common:2.3.8+1.20.1")))
+    modCompileOnly(modLocalRuntime(include("io.github.fabricators_of_create.Porting-Lib:base:2.3.8+1.20.1")))
 
     // Pat Pat
-    modImplementation "maven.modrinth:patpat:1.2.1+1.20.1"
-    modImplementation "maven.modrinth:proxlib:0.2.4+1.20.1"
-    modImplementation "maven.modrinth:fabric-permissions-api:0.3.1"
+    modCompileOnly(modLocalRuntime("maven.modrinth:patpat:1.2.1+1.20.1"))
+    modLocalRuntime "maven.modrinth:proxlib:0.2.4+1.20.1"
+    modLocalRuntime "maven.modrinth:fabric-permissions-api:0.3.1"
 
     // 卓越前线
     modCompileOnly("libs:superbwarfare-fabric:0.0.1-forge0.8.7")
     modCompileOnly 'software.bernie.geckolib:geckolib-fabric-1.20.1:4.4.6'
 
     // 地图相关模组兼容
-    modRuntimeOnly("maven.modrinth:xaeros-minimap:25.2.10_Fabric_1.20")
-    modRuntimeOnly("maven.modrinth:xaeros-world-map:1.39.12_Fabric_1.20")
+    modLocalRuntime("maven.modrinth:xaeros-minimap:25.2.10_Fabric_1.20")
+    modLocalRuntime("maven.modrinth:xaeros-world-map:1.39.12_Fabric_1.20")
 
     // 农夫乐事
-    modImplementation("vectorwing:FarmersDelight:1.20.1-2.4.1+refabricated") {
+    modCompileOnly(modLocalRuntime("vectorwing:FarmersDelight:1.20.1-2.4.1+refabricated")) {
         exclude(group: "net.fabricmc")
     }
     // 更多蛋糕
-    modImplementation("maven.modrinth:common-network:1.0.5-1.20.1-fabric")
-    modImplementation("maven.modrinth:just-more-cakes:1.18.1-fabric,1.20.1")
+    modLocalRuntime("maven.modrinth:common-network:1.0.5-1.20.1-fabric")
+    modCompileOnly(modLocalRuntime("maven.modrinth:just-more-cakes:1.18.1-fabric,1.20.1"))
 
     // 旅行者背包
-    modImplementation("maven.modrinth:travelersbackpack:E4UZZZAV")
+    modCompileOnly(modLocalRuntime("maven.modrinth:travelersbackpack:E4UZZZAV"))
 
     // 不加就无法run的各种前置
-    modImplementation "io.github.cottonmc:LibGui:8.0.2+1.20"
-    modImplementation "me.zeroeightsix:fiber:0.23.0-SNAPSHOT"
+    modLocalRuntime "io.github.cottonmc:LibGui:8.0.2+1.20"
+    modLocalRuntime "me.zeroeightsix:fiber:0.23.0-SNAPSHOT"
 }
 
 shadowJar {
