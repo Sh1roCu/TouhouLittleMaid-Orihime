@@ -215,9 +215,9 @@ dependencies {
     implementation "maven.modrinth:patchouli:${patchouli_version}"
 
     // IPN
-    implementation "net.fabricmc:fabric-language-kotlin:1.13.11+kotlin.2.3.21"
-    implementation "maven.modrinth:libipn:fabric-26.1-6.7.2"
-    implementation "maven.modrinth:inventory-profiles-next:fabric-26.1-2.3.2"
+    localRuntime "net.fabricmc:fabric-language-kotlin:1.13.11+kotlin.2.3.21"
+    localRuntime "maven.modrinth:libipn:fabric-26.1-6.7.2"
+    localRuntime(compileOnly("maven.modrinth:inventory-profiles-next:fabric-26.1-2.3.2"))
 
     compileOnly "maven.modrinth:sodium:mc26.1.2-0.8.12-beta.1-fabric"
     compileOnly "maven.modrinth:iris:1.10.9+26.1-fabric"
@@ -226,13 +226,13 @@ dependencies {
     implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.1.4"
 
     // ModMenu
-    implementation("com.terraformersmc:modmenu:18.0.0-beta.1")
+    localRuntime(compileOnly("com.terraformersmc:modmenu:18.0.0-beta.1"))
 
     // Simple Hats
 //    compileOnly "maven.modrinth:simple-hats:nV0q5j3l"
 
     // Trinkets
-    implementation "eu.pb4:trinkets:4.0.0-beta.1+26.1"
+    localRuntime(compileOnly("eu.pb4:trinkets:4.0.0-beta.1+26.1"))
 
     // Immersive Melodies
 //    compileOnly "immersive_melodies:immersive_melodies-fabric:0.6.2+1.21.1"
@@ -254,17 +254,17 @@ dependencies {
 
     // TACZ
 //    compileOnly("maven.modrinth:TACZ-Refabricated:1.21.1-0.6.0-forge1.1.8")
-//    implementation(minecraftLibraries('org.apache.commons:commons-math3:3.6.1'))
-//    implementation('com.github.FiguraMC.luaj:luaj-core:3.0.8-figura') {
+//    localRuntime(minecraftLibraries('org.apache.commons:commons-math3:3.6.1'))
+//    localRuntime('com.github.FiguraMC.luaj:luaj-core:3.0.8-figura') {
 //        exclude group: 'org.apache.commons', module: 'commons-lang3'
 //    }
-//    implementation('com.github.FiguraMC.luaj:luaj-jse:3.0.8-figura') {
+//    localRuntime('com.github.FiguraMC.luaj:luaj-jse:3.0.8-figura') {
 //        exclude group: 'org.apache.commons', module: 'commons-lang3'
 //    }
-//    implementation('org.apache.bcel:bcel:6.6.1') {
+//    localRuntime('org.apache.bcel:bcel:6.6.1') {
 //        exclude group: 'org.apache.commons', module: 'commons-lang3'
 //    }
-//    implementation "curse.maven:nonconflictkeys-fabric-865546:4572953"
+//    localRuntime "curse.maven:nonconflictkeys-fabric-865546:4572953"
 
     // PatPat
 //    compileOnly "maven.modrinth:patpat:1.2.1+1.21.1"
@@ -277,8 +277,8 @@ dependencies {
 //    compileOnly(files("libs/compile_only/superbwarfare-fabric-0.0.1-forge0.8.7.jar"))
 
     // 地图相关模组兼容
-    runtimeOnly "maven.modrinth:xaeros-minimap:fabric-26.1.2-25.3.12"
-    runtimeOnly "maven.modrinth:xaeros-world-map:fabric-26.1.2-1.40.16"
+    localRuntime "maven.modrinth:xaeros-minimap:fabric-26.1.2-25.3.12"
+    localRuntime "maven.modrinth:xaeros-world-map:fabric-26.1.2-1.40.16"
 
     // 拔刀剑
 //    compileOnly "cn.sh1rocu:slashblade-refabricated:1.21.1-1.0.1-Resharped-1.7.55"
@@ -295,10 +295,10 @@ dependencies {
     compileOnly("maven.modrinth:travelersbackpack:CoCSwzdR")
 
 //    // 不加就无法run的各种前置
-//    implementation files("libs/LibGui-11.1.0+1.21.jar")
-//    implementation files("libs/Jankson-Fabric-8.0.0+j1.2.3.jar")
-//    implementation name: "libninepatch-1.2.0"
-//    implementation "me.zeroeightsix:fiber:0.23.0-SNAPSHOT"
+//    localRuntime(compileOnly(files("libs/LibGui-11.1.0+1.21.jar")))
+//    localRuntime(compileOnly( files("libs/Jankson-Fabric-8.0.0+j1.2.3.jar")))
+//    localRuntime(compileOnly( name: "libninepatch-1.2.0"))
+//    localRuntime(compileOnly( "me.zeroeightsix:fiber:0.23.0-SNAPSHOT"))
 }
 
 shadowJar {

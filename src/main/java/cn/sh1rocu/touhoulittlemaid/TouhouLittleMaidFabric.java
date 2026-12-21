@@ -80,7 +80,7 @@ public class TouhouLittleMaidFabric implements ModInitializer {
 
         EntitySleepEvents.SET_BED_OCCUPATION_STATE.register((entity, sleepingPos, bedState, occupied) -> {
             if (bedState.getBlock() instanceof IBedBlock bedBlock && bedBlock.tlm$isBed(bedState, entity.level(), sleepingPos, entity)) {
-                entity.level().setBlock(sleepingPos, bedState.setValue(BedBlock.OCCUPIED, true), 3);
+                bedBlock.tlm$setBedOccupied(bedState, entity.level(), sleepingPos, entity, occupied);
                 return true;
             }
             return false;
