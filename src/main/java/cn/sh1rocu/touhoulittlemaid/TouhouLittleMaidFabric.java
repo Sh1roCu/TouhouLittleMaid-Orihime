@@ -29,7 +29,6 @@ import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.neoforged.fml.config.ModConfig;
 
@@ -62,7 +61,7 @@ public class TouhouLittleMaidFabric implements ModInitializer {
     private void subscribeEvents() {
         EntitySleepEvents.SET_BED_OCCUPATION_STATE.register((entity, sleepingPos, bedState, occupied) -> {
             if (bedState.getBlock() instanceof IBedBlock bedBlock && bedBlock.tlm$isBed(bedState, entity.level(), sleepingPos, entity)) {
-                entity.level().setBlock(sleepingPos, bedState.setValue(BedBlock.OCCUPIED, true), 3);
+                bedBlock.tlm$setBedOccupied(bedState, entity.level(), sleepingPos, entity, occupied);
                 return true;
             }
             return false;
