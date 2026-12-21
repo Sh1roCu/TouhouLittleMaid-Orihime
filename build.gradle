@@ -269,8 +269,8 @@ dependencies {
     modLocalRuntime "maven.modrinth:tenshilib:1.20.1-1.7.6-fabric"
 
     // TACZ
-    modCompileOnly(modLocalRuntime("libs:tacz-refabricated:1.0.0-forge1.2.0+mc1.20.1"))
-    modCompileOnly(modLocalRuntime("libs:simplebedrockmodel-fabric:2.6.1.2+mc1.20.1"))
+    modCompileOnly(modLocalRuntime(files("libs/tacz-refabricated-1.0.0-forge1.2.0+mc1.20.1.jar")))
+    modCompileOnly(modLocalRuntime(files("libs/simplebedrockmodel-fabric-2.6.1.2+mc1.20.1.jar")))
     localRuntime("com.maydaymemory:mae:1.1.4") {
         exclude group: 'com.google.code.findbugs', module: 'jsr305'
         exclude group: 'it.unimi.dsi', module: 'fastutil'
