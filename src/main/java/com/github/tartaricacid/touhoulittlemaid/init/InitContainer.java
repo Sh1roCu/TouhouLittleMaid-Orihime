@@ -17,7 +17,7 @@ import net.minecraft.world.inventory.MenuType;
 public final class InitContainer {
     public static void init() {
         // TODO
-        if (FabricLoader.getInstance().isModLoaded(CompatRegistry.TRINKETS)) {
+        if (FabricLoader.getInstance().isModLoaded(CompatRegistry.CURIOS)) {
             // register("curios_container", CuriosContainer.TYPE);
         }
     }
