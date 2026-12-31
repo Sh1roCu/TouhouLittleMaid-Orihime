@@ -1,6 +1,6 @@
 package com.github.tartaricacid.touhoulittlemaid.init.registry;
 
-import com.github.tartaricacid.touhoulittlemaid.compat.accessories.AccessoriesCompat;
+import com.github.tartaricacid.touhoulittlemaid.compat.curios.CuriosCompat;
 import com.github.tartaricacid.touhoulittlemaid.compat.carryon.BlackList;
 import com.github.tartaricacid.touhoulittlemaid.compat.immersivemelodies.server.ImmersiveMelodiesServerCompat;
 import com.github.tartaricacid.touhoulittlemaid.compat.patchouli.PatchouliCompat;
@@ -17,7 +17,7 @@ public final class CompatRegistry {
     public static final String CARRY_ON = "carryon";
     public static final String SBACKPACK = "sophisticatedbackpacks";
     public static final String TBACKPACK = "travelersbackpack";
-    public static final String ACCESSORIES = "accessories";
+    public static final String CURIOS = "curiosfabric";
     public static final String IMMERSIVE_MELODIES = "immersive_melodies";
 
     public static void onEnqueue() {
@@ -25,7 +25,7 @@ public final class CompatRegistry {
         checkModLoad(CARRY_ON, BlackList::addBlackList);
         checkModLoad(SBACKPACK, SBackpackCompat::init);
         checkModLoad(TBACKPACK, TBackpackCompat::init);
-        checkModLoad(ACCESSORIES, AccessoriesCompat::init);
+        checkModLoad(CURIOS, CuriosCompat::init);
         checkModLoad(IMMERSIVE_MELODIES, ImmersiveMelodiesServerCompat::init);
     }
 

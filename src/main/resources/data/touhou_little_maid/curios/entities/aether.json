@@ -1,13 +1,10 @@
 {
-  "fabric:load_conditions": [
+  "conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "aether"
-      ]
+      "type": "forge:mod_loaded",
+      "modid": "aether"
     }
   ],
-  "replace": false,
   "entities": [
     "touhou_little_maid:maid"
   ],

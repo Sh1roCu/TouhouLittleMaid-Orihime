@@ -1,7 +1,7 @@
 plugins {
-    id 'fabric-loom' version '1.10-SNAPSHOT'
+    id 'fabric-loom' version '1.18.4'
     id 'maven-publish'
-    id 'com.gradleup.shadow' version '8.3.6'
+    id 'com.gradleup.shadow' version '9.4.1'
 }
 
 version = project.mod_version
@@ -240,11 +240,11 @@ dependencies {
 
     // Simple Hats
     modCompileOnly(modLocalRuntime("maven.modrinth:simple-hats:SDPZOmWZ"))
-    modCompileOnly(modLocalRuntime("maven.modrinth:accessories-tc-layer:3.8.1+beta.14"))
-    modLocalRuntime("maven.modrinth:potion-ring-reforged:SXRMS0Le")
+    modCompileOnly(modLocalRuntime("dev.emi:trinkets:3.7.1"))
 
-    // Accessories
-    modCompileOnly(modLocalRuntime("io.wispforest:accessories-fabric:${project.accessories_version}"))
+    // Curios
+    modCompileOnly("io.github.fromthearakiel:curiosfabric:${curiosfabric_version}")
+    modCompileOnly("libs:gemini-mini:2.0.0")
 
     // KubeJS
     modCompileOnly(modLocalRuntime("dev.latvian.mods:kubejs-fabric:2001.6.5-build.16"))
@@ -330,8 +330,8 @@ shadowJar {
 
     archiveClassifier.set("shadow")
 
+    enableAutoRelocation = true
     relocationPrefix = "com.github.tartaricacid.touhoulittlemaid.libs"
-    enableRelocation = true
 
     exclude 'META-INF/maven/**/*'
     exclude 'META-INF/versions/**/*'

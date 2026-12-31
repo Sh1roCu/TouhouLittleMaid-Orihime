@@ -1,18 +1,19 @@
-package com.github.tartaricacid.touhoulittlemaid.compat.accessories.client;
+package com.github.tartaricacid.touhoulittlemaid.compat.curios.client;
 
 import cn.sh1rocu.touhoulittlemaid.mixin.accessor.AbstractContainerScreenAccessor;
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.AbstractMaidContainerGui;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.entity.maid.backpack.IBackpackContainerScreen;
 import com.github.tartaricacid.touhoulittlemaid.client.gui.widget.button.BaubleButton;
-import com.github.tartaricacid.touhoulittlemaid.compat.accessories.menu.CuriosContainer;
-import com.github.tartaricacid.touhoulittlemaid.compat.accessories.menu.MaidCurioSlot;
+import com.github.tartaricacid.touhoulittlemaid.compat.curios.menu.CuriosContainer;
+import com.github.tartaricacid.touhoulittlemaid.compat.curios.menu.MaidCurioSlot;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.TabIndex;
+import com.github.tartaricacid.touhoulittlemaid.network.NetworkHandler;
 import com.github.tartaricacid.touhoulittlemaid.network.message.OpenMaidGuiMessage;
 import com.mojang.blaze3d.systems.RenderSystem;
-import io.wispforest.accessories.api.AccessoriesCapability;
-import io.wispforest.accessories.api.AccessoriesContainer;
+import dev.arakiel.curiosfabric.api.CuriosApi;
+import dev.arakiel.curiosfabric.api.type.capability.ICuriosItemHandler;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
@@ -55,24 +56,14 @@ public class CuriosContainerScreen extends AbstractMaidContainerGui<CuriosContai
         this.imageWidth = 256;
         this.maid = menu.getMaid();
 
-        this.maxSlots = getMaxSlots();
+        this.maxSlots = CuriosApi.getCuriosInventory(this.maid).map(ICuriosItemHandler::getVisibleSlots).orElse(0);
         this.maxPages = (maxSlots - 1) / 36;
         this.page = Math.min(page, this.maxPages);
         this.slotCount = Math.min(maxSlots - this.page * 36, 36);
     }
 
-    private int getMaxSlots() {
-        return AccessoriesCapability.getOptionally(this.maid).map(handler -> {
-            int totalSlots = 0;
-            for (AccessoriesContainer container : handler.getContainers().values()) {
-                totalSlots += container.getSize();
-            }
-            return totalSlots;
-        }).orElse(0);
-    }
-
     public void updatePage(int page) {
-        this.maxSlots = getMaxSlots();
+        this.maxSlots = CuriosApi.getCuriosInventory(this.maid).map(ICuriosItemHandler::getVisibleSlots).orElse(0);
         this.maxPages = (maxSlots - 1) / 36;
         this.page = Math.min(page, this.maxPages);
         this.slotCount = Math.min(maxSlots - this.page * 36, 36);
@@ -121,7 +112,7 @@ public class CuriosContainerScreen extends AbstractMaidContainerGui<CuriosContai
             int width = font.width(page);
             graphics.drawString(font, page, (leftPos + 197) - width / 2, topPos + 150, 0x555555, false);
         } else {
-            MutableComponent name =  Component.translatable("accessories.open.screen");
+            MutableComponent name = Component.translatable("curiosfabric.name");
             int width = font.width(name);
             graphics.drawString(font, name, (leftPos + 197) - width / 2, topPos + 150, 0x555555, false);
         }

@@ -1,32 +1,35 @@
-package com.github.tartaricacid.touhoulittlemaid.compat.accessories;
+package com.github.tartaricacid.touhoulittlemaid.compat.curios;
 
 
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidTombstoneEvent;
-import com.github.tartaricacid.touhoulittlemaid.compat.accessories.menu.CuriosContainer;
+import com.github.tartaricacid.touhoulittlemaid.compat.curios.menu.CuriosContainer;
 import com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.MaidContainerCache;
 import com.github.tartaricacid.touhoulittlemaid.entity.item.EntityTombstone;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import io.wispforest.accessories.api.AccessoriesCapability;
-import io.wispforest.accessories.api.AccessoriesContainer;
+import dev.arakiel.curiosfabric.api.CuriosApi;
+import dev.arakiel.curiosfabric.api.event.SlotModifiersUpdatedEvent;
+import dev.arakiel.curiosfabric.api.type.inventory.ICurioStacksHandler;
+import dev.arakiel.curiosfabric.api.type.inventory.IDynamicStackHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Map;
 
-public class AccessoriesEvent {
+public class CuriosEvent {
     /**
      * 当添加可以修改槽位数量的饰品时，重置饰品容器
      */
-    public static void onSlotUpdate(LivingEntity entity, AccessoriesCapability capability, Map<AccessoriesContainer, Boolean> changedContainers) {
+    public static void onSlotUpdate(SlotModifiersUpdatedEvent event) {
+        LivingEntity entity = event.getEntity();
         if (entity instanceof EntityMaid maid && maid.getOwner() instanceof Player player) {
             MaidContainerCache.invalidate(maid);
             if (player.containerMenu instanceof CuriosContainer container) {
                 container.resetPage(player);
 
                 // 客户端需要再次更新，否则可能会触发增减槽位不更新问题
-                if (entity.level.isClientSide) {
-                    AccessoriesCompat.clientResetPage();
+                if (entity.level().isClientSide()) {
+                    CuriosCompat.clientResetPage();
                 }
             }
         }
@@ -40,19 +43,19 @@ public class AccessoriesEvent {
         if (event.isCanceled()) {
             return;
         }
-        if (!AccessoriesCompat.isLoadedOrEnable()) {
+        if (!CuriosCompat.isLoadedOrEnable()) {
             return;
         }
 
         EntityTombstone tombstone = event.getTombstone();
         EntityMaid maid = event.getMaid();
 
-        AccessoriesCapability.getOptionally(maid).ifPresent(handler -> {
-            var values = handler.getContainers().values();
-            for (AccessoriesContainer stacksHandler : values) {
-                var stacks = stacksHandler.getAccessories();
-                for (int i = 0; i < stacks.getContainerSize(); i++) {
-                    ItemStack stack = stacks.removeItem(i, stacks.getItem(i).getCount());
+        CuriosApi.getCuriosInventory(maid).ifPresent(handler -> {
+            var values = handler.getCurios().values();
+            for (ICurioStacksHandler stacksHandler : values) {
+                IDynamicStackHandler stacks = stacksHandler.getStacks();
+                for (int i = 0; i < stacks.getSlots(); i++) {
+                    ItemStack stack = stacks.extractItem(i, stacks.getSlotLimit(i), false);
                     if (!stack.isEmpty()) {
                         tombstone.insertItem(stack);
                     }

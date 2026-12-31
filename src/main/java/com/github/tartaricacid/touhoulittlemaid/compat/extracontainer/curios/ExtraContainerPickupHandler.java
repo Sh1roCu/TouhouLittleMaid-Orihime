@@ -1,4 +1,4 @@
-package com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.accessories;
+package com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.curios;
 
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidPickupEvent;
 import com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.MaidContainerCache;
