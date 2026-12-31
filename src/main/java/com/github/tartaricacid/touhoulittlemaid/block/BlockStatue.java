@@ -38,6 +38,7 @@ import java.util.Optional;
 public class BlockStatue extends Block implements EntityBlock, IBlock {
     public static final BooleanProperty IS_TINY = BooleanProperty.create("is_tiny");
 
+    @Environment(EnvType.CLIENT)
     @Override
     public boolean tlm$addHitEffects(BlockState state, Level world, HitResult target, ParticleEngine manager) {
         if (target instanceof BlockHitResult blockTarget && world instanceof ClientLevel clientWorld) {

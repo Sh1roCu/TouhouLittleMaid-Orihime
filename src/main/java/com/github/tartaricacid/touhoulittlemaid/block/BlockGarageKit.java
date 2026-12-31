@@ -47,6 +47,7 @@ public class BlockGarageKit extends Block implements EntityBlock, IBlock {
     public static final VoxelShape BLOCK_AABB = Block.box(4, 0, 4, 12, 16, 12);
     private static final String ENTITY_INFO = "EntityInfo";
 
+    @Environment(EnvType.CLIENT)
     @Override
     public boolean tlm$addHitEffects(BlockState state, Level world, HitResult target, ParticleEngine manager) {
         if (target instanceof BlockHitResult blockTarget && world instanceof ClientLevel clientWorld) {
