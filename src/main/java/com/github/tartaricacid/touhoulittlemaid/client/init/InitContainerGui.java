@@ -27,8 +27,8 @@ public final class InitContainerGui {
         MenuScreens.register(InitContainer.DEFAULT_MAIK_TASK_CONFIG, DefaultMaidTaskConfigGui::new);
         MenuScreens.register(InitContainer.ATTACK_TASK_CONFIG, AttackTaskConfigGui::new);
 
-        // trinkets 兼容
-        if (FabricLoader.getInstance().isModLoaded(CompatRegistry.TRINKETS)) {
+        // curios 兼容
+        if (FabricLoader.getInstance().isModLoaded(CompatRegistry.CURIOS)) {
             CuriosCompat.registerScreen();
         }
     }
