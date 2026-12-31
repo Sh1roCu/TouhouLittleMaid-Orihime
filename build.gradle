@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.16.3'
+    id 'fabric-loom' version '1.18.4'
     id 'maven-publish'
     id 'com.gradleup.shadow' version '9.4.1'
     // OpenRewrite 插件，用于自动化处理 Minecraft 或者 NeoForge/Fabric 更新时的代码修改
@@ -222,11 +222,11 @@ dependencies {
 
     // Simple Hats
     modCompileOnly "maven.modrinth:simple-hats:nV0q5j3l"
+    modCompileOnly("io.wispforest:accessories-fabric:1.1.0-beta.48+1.21.1")
 
-    // Accessories
-    modCompileOnly(modLocalRuntime("io.wispforest:accessories-fabric:1.1.0-beta.48+1.21.1"))
-    modLocalRuntime("maven.modrinth:potion-ring-reforged:LpwbSRNh")
-    modLocalRuntime("maven.modrinth:accessories-tc-layer:3.10.0+beta.28")
+    // Curios
+    modCompileOnly("io.github.fromthearakiel:curiosfabric:${curiosfabric_version}")
+    modCompileOnly("curse.maven:geminilib-1758873:${geminilib_version}")
 
     // Immersive Melodies
     modCompileOnly(modLocalRuntime("net.conczin:immersive_melodies:1.21.1-SNAPSHOT+fabric"))

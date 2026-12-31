@@ -1,4 +1,4 @@
-package com.github.tartaricacid.touhoulittlemaid.compat.accessories.client;
+package com.github.tartaricacid.touhoulittlemaid.compat.curios.client;
 
 import com.github.tartaricacid.touhoulittlemaid.TouhouLittleMaid;
 import com.github.tartaricacid.touhoulittlemaid.api.client.gui.ITooltipButton;

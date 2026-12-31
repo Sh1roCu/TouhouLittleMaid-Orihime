@@ -1,4 +1,4 @@
-package com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.accessories;
+package com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.curios;
 
 import cn.sh1rocu.touhoulittlemaid.util.itemhandler.IItemHandler;
 import cn.sh1rocu.touhoulittlemaid.util.itemhandler.ItemHandlerHelper;

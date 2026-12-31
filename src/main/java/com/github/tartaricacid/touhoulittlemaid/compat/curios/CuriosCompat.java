@@ -1,25 +1,26 @@
-package com.github.tartaricacid.touhoulittlemaid.compat.accessories;
+package com.github.tartaricacid.touhoulittlemaid.compat.curios;
 
 import cn.sh1rocu.touhoulittlemaid.TouhouLittleMaidFabric;
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidTombstoneEvent;
-import com.github.tartaricacid.touhoulittlemaid.compat.accessories.client.CuriosContainerScreen;
-import com.github.tartaricacid.touhoulittlemaid.compat.accessories.menu.CuriosContainer;
+import com.github.tartaricacid.touhoulittlemaid.compat.curios.client.CuriosContainerScreen;
+import com.github.tartaricacid.touhoulittlemaid.compat.curios.menu.CuriosContainer;
 import com.github.tartaricacid.touhoulittlemaid.config.subconfig.MaidConfig;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import io.wispforest.accessories.api.events.ContainersChangeCallback;
+import dev.arakiel.curiosfabric.api.event.CuriosEventBus;
+import dev.arakiel.curiosfabric.api.event.SlotModifiersUpdatedEvent;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.world.MenuProvider;
 
-public class AccessoriesCompat {
+public class CuriosCompat {
     private static boolean IS_LOADED = false;
 
     public static void init() {
         IS_LOADED = true;
-        ContainersChangeCallback.EVENT.register(AccessoriesEvent::onSlotUpdate);
-        MaidTombstoneEvent.CALLBACK.register(TouhouLittleMaidFabric.LOWEST, AccessoriesEvent::onMaidTombstone);
+        CuriosEventBus.register(SlotModifiersUpdatedEvent.class, CuriosEvent::onSlotUpdate);
+        MaidTombstoneEvent.CALLBACK.register(TouhouLittleMaidFabric.LOWEST, CuriosEvent::onMaidTombstone);
     }
 
     public static boolean isLoaded() {

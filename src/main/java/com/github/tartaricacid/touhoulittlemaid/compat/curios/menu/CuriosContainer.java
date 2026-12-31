@@ -1,12 +1,14 @@
-package com.github.tartaricacid.touhoulittlemaid.compat.accessories.menu;
+package com.github.tartaricacid.touhoulittlemaid.compat.curios.menu;
 
 import cn.sh1rocu.touhoulittlemaid.mixin.accessor.AbstractContainerMenuAccessor;
 import com.github.tartaricacid.touhoulittlemaid.api.backpack.ITriggerSlotChange;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.inventory.container.MaidMainContainer;
 import com.github.tartaricacid.touhoulittlemaid.network.message.CuriosS2CUpdatePacket;
-import io.wispforest.accessories.api.AccessoriesCapability;
-import io.wispforest.accessories.api.AccessoriesContainer;
+import dev.arakiel.curiosfabric.api.CuriosApi;
+import dev.arakiel.curiosfabric.api.type.capability.ICuriosItemHandler;
+import dev.arakiel.curiosfabric.api.type.inventory.ICurioStacksHandler;
+import dev.arakiel.curiosfabric.api.type.inventory.IDynamicStackHandler;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
@@ -31,31 +33,21 @@ public class CuriosContainer extends MaidMainContainer {
     private static final int NEXT = 1;
     private static final int SLOTS_PER_PAGE = 36;
 
-    private final Optional<AccessoriesCapability> curiosHandler;
+    private final Optional<ICuriosItemHandler> curiosHandler;
 
     private int maxPages;
     private int page;
 
     public CuriosContainer(int id, Inventory inventory, int entityId) {
         super(TYPE, id, inventory, entityId);
-        this.curiosHandler = AccessoriesCapability.getOptionally(this.maid);
-        int curiosSlotsCount = getVisibleSlots();
+        this.curiosHandler = CuriosApi.getCuriosInventory(this.maid);
+        int curiosSlotsCount = curiosHandler.map(ICuriosItemHandler::getVisibleSlots).orElse(0);
         this.maxPages = (curiosSlotsCount - 1) / SLOTS_PER_PAGE;
         this.page = Math.min(page, this.maxPages);
         // 延迟添加 Curios 物品栏
         if (maid != null) {
             this.curiosHandler.ifPresent(this::addCuriosSlotsForPage);
         }
-    }
-
-    private int getVisibleSlots() {
-        return curiosHandler.map(handler -> {
-            int totalSlots = 0;
-            for (AccessoriesContainer container : handler.getContainers().values()) {
-                totalSlots += container.getSize();
-            }
-            return totalSlots;
-        }).orElse(0);
     }
 
     public static MenuProvider create(EntityMaid maid) {
@@ -99,7 +91,7 @@ public class CuriosContainer extends MaidMainContainer {
     }
 
     public void updatePage(int page, Player player) {
-        int curiosSlotsCount = getVisibleSlots();
+        int curiosSlotsCount = this.curiosHandler.map(ICuriosItemHandler::getVisibleSlots).orElse(0);
         this.maxPages = (curiosSlotsCount - 1) / SLOTS_PER_PAGE;
         this.page = Math.min(page, this.maxPages);
 
@@ -195,17 +187,20 @@ public class CuriosContainer extends MaidMainContainer {
         return stack1;
     }
 
-    private void addCuriosSlotsForPage(AccessoriesCapability capability) {
+    private void addCuriosSlotsForPage(ICuriosItemHandler curios) {
         int total = 0;
 
         int start = page * SLOTS_PER_PAGE;
         int end = start + SLOTS_PER_PAGE;
 
-        for (var entry : capability.getContainers().entrySet()) {
-            AccessoriesContainer handler = entry.getValue();
+        for (var entry : curios.getCurios().entrySet()) {
+            ICurioStacksHandler handler = entry.getValue();
+            if (!handler.isVisible()) {
+                continue;
+            }
 
-            var stacks = handler.getAccessories();
-            int maxIndex = stacks.getContainerSize();
+            IDynamicStackHandler stacks = handler.getStacks();
+            int maxIndex = stacks.getSlots();
 
             // 跳过完全在当前页之前的 handler
             if (total + maxIndex <= start) {
@@ -225,8 +220,8 @@ public class CuriosContainer extends MaidMainContainer {
                     int displayIndex = total - start;
                     int x = 143 + (displayIndex % 6) * 18;
                     int y = 37 + (displayIndex / 6) * 18;
-                    this.addSlot(new MaidCurioSlot(maid, handler, i, identifier, x, y,
-                            handler.renderOptions(), false, false));
+                    this.addSlot(new MaidCurioSlot(maid, stacks, i, identifier, x, y,
+                            handler.getRenders(), false));
                 }
             }
         }

@@ -1,22 +1,22 @@
-package com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.accessories;
+package com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.curios;
 
 import com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.ExtraContainerManager;
 import com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.MaidContainerCache;
-import com.github.tartaricacid.touhoulittlemaid.compat.sbackpack.SBackpackCompat;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import io.wispforest.accessories.api.events.SlotStateChange;
-import io.wispforest.accessories.api.slot.SlotReference;
+import dev.arakiel.curiosfabric.api.event.CurioChangeEvent;
 import net.minecraft.world.item.ItemStack;
 
 public class ExtraContainerEquipHandler {
 
-    public static void onCurioChange(ItemStack from, ItemStack to, SlotReference reference, SlotStateChange stateChange) {
-        if (!(reference.entity() instanceof EntityMaid maid)) {
+    public static void onCurioChange(CurioChangeEvent event) {
+        if (!(event.getEntity() instanceof EntityMaid maid)) {
             return;
         }
 
-        String slotType = reference.slotName();
-        int slotIndex = reference.slot();
+        ItemStack from = event.getFrom();
+        ItemStack to = event.getTo();
+        String slotType = event.getIdentifier();
+        int slotIndex = event.getSlotIndex();
 
         boolean wasBackpack = ExtraContainerManager.isAnyBackpack(from);
         boolean isBackpack = ExtraContainerManager.isAnyBackpack(to);
