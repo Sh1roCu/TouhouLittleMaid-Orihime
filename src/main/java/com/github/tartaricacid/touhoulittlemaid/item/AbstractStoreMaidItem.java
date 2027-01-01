@@ -98,12 +98,14 @@ public abstract class AbstractStoreMaidItem extends Item implements IItemEntity 
 
             maid.load(maidCompound);
             maid.moveTo(context.getClickedPos().above(), 0, 0);
-            if (worldIn instanceof ServerLevel) {
-                worldIn.addFreshEntity(maid);
+            if (worldIn instanceof ServerLevel serverLevel && !serverLevel.addFreshEntity(maid)) {
+                return InteractionResult.FAIL;
             }
             maid.spawnExplosionParticle();
             maid.playSound(SoundEvents.PLAYER_SPLASH, 1.0F, worldIn.random.nextFloat() * 0.1F + 0.9F);
-            runnable.run();
+            if (worldIn instanceof ServerLevel) {
+                runnable.run();
+            }
             return InteractionResult.sidedSuccess(worldIn.isClientSide);
         } else {
             if (worldIn.isClientSide) {
