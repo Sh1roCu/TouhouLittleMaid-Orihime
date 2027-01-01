@@ -53,11 +53,16 @@ public class ItemCamera extends Item {
 
         EntityMaid maid = result.get();
         if (maid.isAlive() && maid.isOwnedBy(playerIn) && !maid.isSleeping()) {
+            if (worldIn.isClientSide()) {
+                maid.spawnExplosionParticle();
+                playerIn.playSound(InitSounds.CAMERA_USE, 1.0f, 1.0f);
+                return InteractionResult.SUCCESS;
+            }
+
             ItemStack photo = InitItems.PHOTO.getDefaultInstance();
             MaidItemStorageHelper.saveMaid(photo, maid, Consumers.nop());
             playerIn.getInventory().placeItemBackInInventory(photo);
 
-            maid.spawnExplosionParticle();
             maid.discard();
 
             camera.hurtAndBreak(1, playerIn, EquipmentSlot.MAINHAND);
