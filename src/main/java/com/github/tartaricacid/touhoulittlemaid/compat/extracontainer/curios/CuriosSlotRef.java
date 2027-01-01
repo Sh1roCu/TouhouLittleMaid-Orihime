@@ -3,7 +3,8 @@ package com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.curios;
 import com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.ContainerRef;
 import com.github.tartaricacid.touhoulittlemaid.compat.extracontainer.ExtraContainerManager;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import eu.pb4.trinkets.api.TrinketsApi;
+import dev.arakiel.curiosfabric.api.CuriosApi;
+import dev.arakiel.curiosfabric.api.type.inventory.IDynamicStackHandler;
 import net.minecraft.world.item.ItemStack;
 
 public abstract class CuriosSlotRef implements ContainerRef {
@@ -18,14 +19,16 @@ public abstract class CuriosSlotRef implements ContainerRef {
     }
 
     protected ItemStack getCuriosStack(EntityMaid maid) {
-        return TrinketsApi.getAttachment(maid).getAllEquipped().stream()
-                .filter(t -> t.getA().slotType().getId().equals(slotType))
-                .map(tuple -> {
-                    if (slotIndex >= tuple.getA().inventory().getContainerSize()) {
+        var inventory = CuriosApi.getCuriosInventory(maid);
+        return inventory.map(handler -> handler.getStacksHandler(slotType)
+                .map(stacksHandler -> {
+                    IDynamicStackHandler stacks = stacksHandler.getStacks();
+                    if (slotIndex >= stacks.getSlots()) {
                         return ItemStack.EMPTY;
                     }
-                    return tuple.getA().inventory().getItem(slotIndex);
-                }).findFirst().orElse(ItemStack.EMPTY);
+                    return stacks.getStackInSlot(slotIndex);
+                }).orElse(ItemStack.EMPTY)
+        ).orElse(ItemStack.EMPTY);
     }
 
     public int compareTo(CuriosSlotRef other) {
