@@ -20,20 +20,25 @@ public final class SlabClickEvent {
             return;
         }
 
+        event.setCanceled(true);
         ItemStack empty = InitItems.SMART_SLAB_EMPTY.getDefaultInstance();
-        // Client leash data may lack the attachment needed to serialize the maid.
-        if (!maid.level().isClientSide() && !player.getCooldowns().isOnCooldown(empty)) {
-            ItemStack output = InitItems.SMART_SLAB_HAS_MAID.getDefaultInstance();
-            MaidItemStorageHelper.saveMaid(output, maid, Consumers.nop());
-
-            maid.playSound(SoundEvents.PLAYER_SPLASH, 1.0F, maid.level.getRandom().nextFloat() * 0.1F + 0.9F);
-            maid.spawnExplosionParticle();
-            maid.discard();
-
-            player.setItemInHand(InteractionHand.MAIN_HAND, output);
-            player.getCooldowns().addCooldown(output, 20);
+        if (player.getCooldowns().isOnCooldown(empty)) {
+            return;
         }
 
-        event.setCanceled(true);
+        // Client leash data may lack the attachment needed to serialize the maid.
+        if (maid.level().isClientSide()) {
+            maid.spawnExplosionParticle();
+            return;
+        }
+
+        ItemStack output = InitItems.SMART_SLAB_HAS_MAID.getDefaultInstance();
+        MaidItemStorageHelper.saveMaid(output, maid, Consumers.nop());
+
+        maid.playSound(SoundEvents.PLAYER_SPLASH, 1.0F, maid.level.getRandom().nextFloat() * 0.1F + 0.9F);
+        maid.discard();
+
+        player.setItemInHand(InteractionHand.MAIN_HAND, output);
+        player.getCooldowns().addCooldown(output, 20);
     }
 }
