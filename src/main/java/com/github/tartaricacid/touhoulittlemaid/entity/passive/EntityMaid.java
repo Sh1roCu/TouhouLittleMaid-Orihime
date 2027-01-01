@@ -1071,6 +1071,7 @@ public class EntityMaid extends TamableAnimal implements CrossbowAttackMob, IMai
             for (int i = 0; i < MAX_RETRY; ++i) {
                 if (TeleportHelper.teleport(this)) {
                     this.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 1, true, false));
+                    break;
                 }
             }
         }
