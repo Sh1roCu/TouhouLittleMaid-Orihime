@@ -314,7 +314,19 @@ public class EntityMaid extends MaidManagerHost implements IEntity, CrossbowAtta
 
     @Override
     protected void handlePortal() {
-        this.teleportManager.handlePortal();
+        if (!(this.level() instanceof ServerLevel)) {
+            return;
+        }
+        this.processPortalCooldown();
+        if (this.portalProcess == null) {
+            return;
+        }
+
+        // 每次接触只处理一次。瞬移失败时，仍在门内的女仆会在下次碰撞时重试。
+        if (this.portalProcess.isInsidePortalThisTick() && !this.isOnPortalCooldown()) {
+            this.teleportManager.handlePortal();
+        }
+        this.portalProcess = null;
     }
 
     @Override
