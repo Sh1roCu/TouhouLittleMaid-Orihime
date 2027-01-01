@@ -38,7 +38,7 @@ public class NimbleFabricBauble implements IMaidBauble {
 
         ItemStack stack = ItemUtil.getStack(maid.getMaidBauble(), slot);
         maid.hurtAndBreak(stack, 1);
-        maid.getMaidBauble().set(slot, ItemVariant.of(stack), 1);
+        maid.getMaidBauble().set(slot, ItemVariant.of(stack), stack.getCount());
 
         for (int i = 0; i < MAX_RETRY; i++) {
             if (TeleportHelper.teleport(maid)) {
