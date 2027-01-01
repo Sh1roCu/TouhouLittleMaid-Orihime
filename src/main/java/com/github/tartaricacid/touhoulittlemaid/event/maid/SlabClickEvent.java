@@ -21,7 +21,8 @@ public final class SlabClickEvent {
         }
 
         ItemStack empty = InitItems.SMART_SLAB_EMPTY.getDefaultInstance();
-        if (!player.getCooldowns().isOnCooldown(empty)) {
+        // Client leash data may lack the attachment needed to serialize the maid.
+        if (!maid.level().isClientSide() && !player.getCooldowns().isOnCooldown(empty)) {
             ItemStack output = InitItems.SMART_SLAB_HAS_MAID.getDefaultInstance();
             MaidItemStorageHelper.saveMaid(output, maid, Consumers.nop());
 
